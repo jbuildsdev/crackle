@@ -34,6 +34,7 @@ const finalScoreEl   = document.getElementById('final-score');
 const endWordsEl     = document.getElementById('end-words');
 const startBtn       = document.getElementById('start-btn');
 const playAgainBtn   = document.getElementById('play-again-btn');
+const skipBtn        = document.getElementById('skip-btn');
 
 // ── Timer buttons ─────────────────────────────────────────────────────────────
 document.querySelectorAll('.timer-btn').forEach(btn => {
@@ -132,7 +133,7 @@ function pickNewWord() {
   state.currentGuess = '';
   state.boardLocked  = false;
   buildBoard();
-  // Don't reset keyboard colors — they persist as session-wide letter hints
+  resetKeyColors();
   clearMessage();
 }
 
@@ -168,6 +169,8 @@ function endGame() {
   } else {
     endWordsEl.innerHTML = '<span>No words solved — try again!</span>';
   }
+
+  endWordsEl.innerHTML += `<br><br><span class="missed-word">The word was <strong>${state.currentWord.toUpperCase()}</strong></span>`;
 
   showScreen('end');
 }
@@ -246,17 +249,13 @@ function submitGuess() {
           }, 600);
         }
       });
-    } else if (state.currentRow >= CONFIG.MAX_ROWS - 1) {
-      // Used all rows — reveal word, then move on
-      showMessage(`${state.currentWord.toUpperCase()}  →  Next word!`);
-      state.boardLocked = true;
-      setTimeout(() => {
-        if (state.running) pickNewWord();
-      }, 1400);
     } else {
       state.currentRow++;
       state.currentCol   = 0;
       state.currentGuess = '';
+      if (state.currentRow >= state.tiles.length) {
+        addBoardRow();
+      }
     }
   });
 }
@@ -291,22 +290,11 @@ function scoreGuess(guess, target) {
 
 // ── Animations ────────────────────────────────────────────────────────────────
 function revealRow(row, result, guess, onComplete) {
-  state.boardLocked = true;
-  const FLIP_DELAY = 300;
   result.forEach((res, i) => {
-    setTimeout(() => {
-      const tile = state.tiles[row][i];
-      tile.classList.add('flip');
-      setTimeout(() => {
-        tile.classList.add('revealed', res);
-        tile.classList.remove('flip');
-        if (i === CONFIG.WORD_LENGTH - 1) {
-          state.boardLocked = false;
-          onComplete();
-        }
-      }, FLIP_DELAY / 2);
-    }, i * FLIP_DELAY);
+    const tile = state.tiles[row][i];
+    tile.classList.add('revealed', res);
   });
+  onComplete();
 }
 
 function shakeRow(row) {
@@ -320,8 +308,8 @@ function bounceTiles(row, onComplete) {
     setTimeout(() => {
       tile.classList.add('bounce');
       tile.addEventListener('animationend', () => tile.classList.remove('bounce'), { once: true });
-      if (i === CONFIG.WORD_LENGTH - 1 && onComplete) setTimeout(onComplete, 600);
-    }, i * 100);
+      if (i === CONFIG.WORD_LENGTH - 1 && onComplete) setTimeout(onComplete, 250);
+    }, i * 50);
   });
 }
 
@@ -353,17 +341,18 @@ function updateKeyColors(guess, result) {
 
 // ── Messages ──────────────────────────────────────────────────────────────────
 let msgTimeout;
-function showMessage(text, persist = false) {
+function showMessage(text, persist = false, big = false) {
   clearTimeout(msgTimeout);
   messageEl.textContent = text;
   messageEl.classList.add('visible');
+  messageEl.classList.toggle('big', big);
   if (!persist) {
     msgTimeout = setTimeout(clearMessage, 1800);
   }
 }
 function clearMessage() {
   messageEl.textContent = '';
-  messageEl.classList.remove('visible');
+  messageEl.classList.remove('visible', 'big');
 }
 
 // ── Physical keyboard ─────────────────────────────────────────────────────────
@@ -378,9 +367,35 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function addBoardRow() {
+  if (state.tiles.length >= CONFIG.MAX_ROWS) {
+    boardEl.removeChild(boardEl.firstElementChild);
+    state.tiles.shift();
+    state.currentRow--;
+  }
+  const row = document.createElement('div');
+  row.className = 'tile-row';
+  const rowTiles = [];
+  for (let c = 0; c < CONFIG.WORD_LENGTH; c++) {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    row.appendChild(tile);
+    rowTiles.push(tile);
+  }
+  boardEl.appendChild(row);
+  state.tiles.push(rowTiles);
+}
+
+function skipWord() {
+  if (!state.running) return;
+  showMessage(`${state.currentWord.toUpperCase()}  →  Skipped!`, false, true);
+  setTimeout(() => { if (state.running) pickNewWord(); }, 1000);
+}
+
 // ── Button wiring ─────────────────────────────────────────────────────────────
 startBtn.addEventListener('click', startGame);
 playAgainBtn.addEventListener('click', () => showScreen('start'));
+skipBtn.addEventListener('click', skipWord);
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 buildKeyboard();

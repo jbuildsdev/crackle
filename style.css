@@ -228,10 +228,11 @@ header h2 {
 
 /* ── Message ── */
 #message-area {
-  height: 28px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 12px;
 }
 
 #message {
@@ -240,6 +241,23 @@ header h2 {
   transition: opacity 0.3s;
 }
 #message.visible { color: var(--text); }
+#message.big { font-size: 1.4rem; font-weight: bold; letter-spacing: 0.08em; color: var(--timer-warn); }
+
+.skip-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.skip-btn:hover { border-color: var(--text-muted); color: var(--text); }
 
 /* ── Keyboard ── */
 #keyboard {
@@ -314,6 +332,8 @@ header h2 {
 }
 
 #end-words strong { color: var(--text); }
+.missed-word { color: var(--text-muted); }
+.missed-word strong { font-size: 1.2rem; color: var(--timer-warn); }
 
 /* ── Responsive ── */
 @media (max-height: 700px) {
