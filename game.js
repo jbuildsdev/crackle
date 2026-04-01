@@ -388,6 +388,7 @@ function addBoardRow() {
 
 function skipWord() {
   if (!state.running) return;
+  skipBtn.blur();
   showMessage(`${state.currentWord.toUpperCase()}  →  Skipped!`, false, true);
   setTimeout(() => { if (state.running) pickNewWord(); }, 1000);
 }
