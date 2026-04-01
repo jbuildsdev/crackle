@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crackle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <h1>Crackle</h1>
+      <p class="subtitle">Guess as many words as you can before time runs out!</p>
+      <div class="rules">
+        <p>Each correct guess scores a point and gives you a new word.</p>
+        <p>Words you've already tried <strong>this session</strong> can't be reused.</p>
+        <p>Green = right spot &nbsp;|&nbsp; Yellow = wrong spot &nbsp;|&nbsp; Gray = not in word</p>
+      </div>
+      <div class="timer-select">
+        <span class="label" aria-hidden="true">Timer:</span>
+        <button class="timer-btn active" data-seconds="60">1 min</button>
+        <button class="timer-btn" data-seconds="120">2 min</button>
+        <button class="timer-btn" data-seconds="180">3 min</button>
+      </div>
+      <button id="start-btn" class="primary-btn">Start Game</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <header>
+        <div class="header-left">
+          <span class="label">Score</span>
+          <span id="score">0</span>
+        </div>
+        <h2>Crackle</h2>
+        <div class="header-right">
+          <span class="label">Time</span>
+          <span id="timer">1:00</span>
+        </div>
+      </header>
+
+      <div id="board-container">
+        <div id="board"></div>
+      </div>
+
+      <div id="message-area">
+        <span id="message"></span>
+      </div>
+
+      <div id="keyboard">
+        <div class="kb-row" id="kb-row-1"></div>
+        <div class="kb-row" id="kb-row-2"></div>
+        <div class="kb-row" id="kb-row-3"></div>
+      </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="screen">
+      <h1>Time's Up!</h1>
+      <div class="final-score">
+        <span class="label">Words solved</span>
+        <span id="final-score">0</span>
+      </div>
+      <div id="end-words"></div>
+      <button id="play-again-btn" class="primary-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
