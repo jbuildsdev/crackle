@@ -22,15 +22,18 @@ body {
   color: var(--text);
   font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow-x: hidden;
 }
 
 #app {
   width: 100%;
   max-width: 500px;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,7 +109,9 @@ body {
   padding: 0;
   justify-content: flex-start;
   min-height: 100vh;
+  min-height: 100dvh;
   gap: 0;
+  overflow: hidden;
 }
 
 header {
@@ -262,21 +267,23 @@ header h2 {
 /* ── Keyboard ── */
 #keyboard {
   width: 100%;
-  padding: 8px 8px 16px;
+  padding: 8px 6px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .kb-row {
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+  width: 100%;
 }
 
 .key {
-  height: 58px;
-  min-width: 43px;
+  flex: 1;
+  height: 56px;
+  min-width: 0;
   border: none;
   border-radius: 4px;
   background: var(--key-bg);
@@ -288,13 +295,14 @@ header h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 6px;
+  padding: 0;
   transition: background 0.2s, color 0.2s;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-.key.wide { min-width: 65px; font-size: 0.75rem; }
+.key.wide { flex: 1.5; font-size: 0.75rem; }
 .key.correct { background: var(--green); }
 .key.present { background: var(--yellow); }
 .key.absent  { background: #3a3a3c; color: #666; }
@@ -338,12 +346,17 @@ header h2 {
 /* ── Responsive ── */
 @media (max-height: 700px) {
   :root { --tile-size: 52px; }
-  .key { height: 50px; }
+  .key { height: 48px; }
   header { padding: 8px 16px; }
+  #keyboard { gap: 5px; padding-bottom: 10px; }
+}
+
+@media (max-height: 600px) {
+  :root { --tile-size: 44px; }
+  .key { height: 42px; font-size: 0.78rem; }
+  #message-area { height: 32px; }
 }
 
 @media (max-width: 380px) {
   :root { --tile-size: 52px; }
-  .key { min-width: 36px; }
-  .key.wide { min-width: 54px; }
 }
